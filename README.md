@@ -85,6 +85,8 @@ More machines can be added here as they are found.
 
 - Discord (29 Nov 2026): ["1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF (114e12 TM) halts"](https://discord.com/channels/960643023006490684/1576775881526083686)
 
+<img src="diagrams/1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF.png" alt="space-time diagram" height="350">
+
 <a id="105"></a>
 ### [105](#t105). `1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD`
 
