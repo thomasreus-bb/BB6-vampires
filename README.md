@@ -6,7 +6,7 @@ For vampires in BB6 holdouts.
 
 Machines whose Bell map is driven by the digits of one large number n (n' ≈ q·n, with q = 3/2 or 4/3) and a short word or tail, so that a HALT needs a certain sequence of residues of n ("lottery"). The expected values come from a Markov estimate (random residues) and are heuristics, not proofs.
 
-**Status:** *simulated to HALT* = the HALT was found by exact simulation of the Bell map; *+ proof* = in addition a formal Rocq proof; *open* = no HALT found yet.
+**Status:** *simulated to HALT* = the HALT was found by exact simulation of the Bell map; *+ proof* = in addition a formal Rocq proof; *decided* = Rocq proof that one computed quantity decides the HALT, with that quantity computed by a certified run; *open* = no HALT found yet.
 
 | no. | machine | type | status | expected HALT (Markov) | computing time to HALT | steps of the original TM |
 |---|---|---|---|---|---|---|
@@ -18,6 +18,7 @@ Machines whose Bell map is driven by the digits of one large number n (n' ≈ q�
 | <a id="t5"></a>[5](#5) | `1RB0LA_0RC0RB`<br>`1LD1LA_1LC1RE`<br>`1RF0RD_1LA---`<br>(TM2a, O3) | as no. 1 | **simulated to HALT** (Bell 1,961,935,897,288, Ahmer Raza, 30 Oct) | as no. 1 | 79 h on 8 cores (65 h of new progress) | ≈ 10^(6.91·10¹¹) |
 | <a id="t6"></a>[6](#6) | `1RB---_0RC0RB`<br>`1LD1LE_1LC1RF`<br>`1RB0LE_1RA0RD`<br>(TM2b, O4) | as no. 1 | **simulated to HALT** (Bell 1,941,376,761,248, Ahmer Raza, 1 Nov) | as no. 1 | several days on 8 cores | ≈ 10^(6.84·10¹¹) |
 | <a id="t7"></a>[7](#7) | `1RB0RF_1LC---`<br>`1LF1LD_1RE0LD`<br>`0RC0RE_1LC1RA`<br>(TM2b', O4) | as no. 1 | **simulated to HALT** (orbit O4, as no. 6) | as no. 1 | as no. 6 | ≈ 10^(6.84·10¹¹) |
+| <a id="t65"></a>[65](#65) | `1RB1RE_1LC1LD`<br>`---1LA_1LB1LE`<br>`0RF0RA_1LD1RF` | Hydra-like tetrational cryptid (Racheline): H(n) = ⌊3n/2⌋ on a counter, rounds B(1) → B(7) → B(24) → B(301) → B(459271258863235) | **decided: HALT** (29 Nov 2026, Yeyito777: H^m(10) odd for m = 114,817,814,715,809; Rocq reduction + certified computation) | from the current round: HALT at the next round end with ¾, ≈ 96 % within 5 round ends (our cycle model, 10 Nov) | 94 h on 192 cores (AWS i8ge.48xlarge, 1.5 TB RAM), about $295 | ≈ 10^(10^(2·10¹³)) |
 | <a id="t105"></a>[105](#105) | `1RB1LF_1LC0RD`<br>`---1LA_0LA0RE`<br>`1LA1RA_1LB0LD` | vampire-like, 4/3, small tail counter; 35-level residue path to HALT | **open** (100,000 levels without HALT) | 1.1·10⁻¹⁴ per level → ≈ 9·10¹³ levels (median 6·10¹³) | ≈ 5,000× the TM2 run: about 200 years on a notebook, a few years on a large cluster (simulator still to be written) | ≈ 10^(2.25·10¹³) |
 | <a id="t70"></a>[70](#70) | `1RB1RF_1LC1RD`<br>`1LA1LC_1RA0RE`<br>`1RD1LA_---0LE` | vampire-like, 3/2, HALT needs an odd stack block to shrink 9 → 7 → 5 → 3 → 1 | **open** (50,132,149,704 Bells, about 10^(1.77·10¹⁰) steps, no HALT; closest approach: block 5 near the front, 460 times; block 7 221,440 times) | about 10⁻¹⁹ to 10⁻²⁰ per Bell, → median about 10¹⁹ Bells or more; HALT with probability 1 in the model | out of reach (x alone would need about 7·10¹⁷ bytes) | ≈ 10^(3.5·10¹⁸) |
 | <a id="t86"></a>[86](#86) | `1RB0RE_1RC0RF`<br>`1LD1RA_1LB1LD`<br>`1RA1LB_---0LD` | in lockstep with no. 70 (same left part, only a frozen right end differs); no. 70 is exactly no. 86 started in B | **open** (as no. 70, as long as the lockstep holds) | as no. 70 | as no. 70 | as no. 70 |
@@ -31,7 +32,7 @@ Machines whose Bell map is driven by the digits of one large number n (n' ≈ q�
 
 Not included:
 - No. 19: it has the scan signature "vampire-like", but a closer look shows a two-number system that is probably non-halting.
-- The tetrational cryptids (nos. 60, 62–66) and the needle-like machines (e.g. nos. 42, 45/52): HALT there needs an exact value of a counter, not a residue pattern.
+- The other tetrational cryptids (nos. 60, 62–64, 66; no. 65 is included since its HALT was decided by computation, 29 Nov 2026) and the needle-like machines (e.g. nos. 42, 45/52): HALT there needs an exact value of a counter, not a residue pattern.
 
 More machines can be added here as they are found.
 
@@ -78,6 +79,11 @@ More machines can be added here as they are found.
 ### [7](#t7). `1RB0RF_1LC---_1LF1LD_1RE0LD_0RC0RE_1LC1RA`
 
 <img src="diagrams/1RB0RF_1LC---_1LF1LD_1RE0LD_0RC0RE_1LC1RA.png" alt="space-time diagram" height="350">
+
+<a id="65"></a>
+### [65](#t65). `1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF`
+
+- Discord (29 Nov 2026): ["1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF (114e12 TM) halts"](https://discord.com/channels/960643023006490684/1576775881526083686)
 
 <a id="105"></a>
 ### [105](#t105). `1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD`
